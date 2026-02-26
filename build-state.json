@@ -2,7 +2,7 @@
   "project": "OKR System",
   "projectDir": "/Users/jarivs/Documents/JarvisProjects/okr-system",
   "totalSteps": 3,
-  "currentStep": 2,
+  "currentStep": 3,
   "phase": "execution",
   "status": "in_progress",
   "steps": [
@@ -20,28 +20,28 @@
     {
       "number": 2,
       "name": "Key Results API + progress calculation",
+      "status": "done",
+      "retries": 0,
+      "maxRetries": 3,
+      "commitHash": "d91ef1e734d0f25a42b4640382da33c1bb7f838f",
+      "lastError": null,
+      "startedAt": "2026-02-26T23:07:20Z",
+      "completedAt": "2026-02-26T23:16:01Z"
+    },
+    {
+      "number": 3,
+      "name": "UI for create/update + polish",
       "status": "building",
       "retries": 0,
       "maxRetries": 3,
       "commitHash": null,
       "lastError": null,
-      "startedAt": "2026-02-26T23:07:20Z",
-      "completedAt": null
-    },
-    {
-      "number": 3,
-      "name": "UI for create/update + polish",
-      "status": "pending",
-      "retries": 0,
-      "maxRetries": 3,
-      "commitHash": null,
-      "lastError": null,
-      "startedAt": null,
+      "startedAt": "2026-02-26T23:18:50Z",
       "completedAt": null
     }
   ],
   "createdAt": "2026-02-26T20:47:06Z",
-  "updatedAt": "2026-02-26T23:07:20Z",
+  "updatedAt": "2026-02-26T23:18:50Z",
   "lastError": "idle timeout: no output for 300s",
   "escalated": false
 }
