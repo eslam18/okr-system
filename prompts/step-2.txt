@@ -21,6 +21,11 @@ Build on the existing code. Do not break what already works.
 
 ## Rules (mandatory)
 
+YOU ARE RUNNING NON-INTERACTIVELY. There is no human to answer questions.
+NEVER ask for confirmation. NEVER ask clarifying questions. NEVER wait for input.
+If you encounter unexpected state (dirty files, missing deps, etc), handle it yourself and continue.
+Ignore any files you didn't create — they are orchestration artifacts.
+
 When done:
 1. Run the test suite — ALL tests must pass (existing + new)
 2. Run `npm run build` (or equivalent) — must succeed with zero errors

@@ -9,12 +9,12 @@
     {
       "number": 1,
       "name": "Scaffold + DB + Objectives API",
-      "status": "failed",
+      "status": "building",
       "retries": 2,
       "maxRetries": 3,
       "commitHash": null,
       "lastError": "idle timeout: no output for 300s",
-      "startedAt": "2026-02-26T20:47:11Z",
+      "startedAt": "2026-02-26T23:03:24Z",
       "completedAt": null
     },
     {
@@ -41,7 +41,7 @@
     }
   ],
   "createdAt": "2026-02-26T20:47:06Z",
-  "updatedAt": "2026-02-26T21:14:01Z",
+  "updatedAt": "2026-02-26T23:03:24Z",
   "lastError": "idle timeout: no output for 300s",
   "escalated": false
 }
