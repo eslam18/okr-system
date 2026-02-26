@@ -1,14 +1,10 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
-
-type Objective = {
-  id: number;
-  title: string;
-  description: string | null;
-  timeframe: string | null;
-  status: "active" | "archived";
-  created_at: string;
-};
+import {
+  buildObjectiveWithProgress,
+  type KeyResultRecord,
+  type ObjectiveRecord
+} from "@/lib/okr";
 
 type CreateObjectivePayload = {
   title?: unknown;
@@ -18,13 +14,41 @@ type CreateObjectivePayload = {
 };
 
 const objectiveColumns = "id, title, description, timeframe, status, created_at";
+const keyResultColumns =
+  "id, objective_id, title, target_value, current_value, unit, created_at";
 
 export async function GET() {
   const objectives = db
     .prepare(`SELECT ${objectiveColumns} FROM objectives ORDER BY id DESC`)
-    .all() as Objective[];
+    .all() as ObjectiveRecord[];
 
-  return NextResponse.json(objectives);
+  if (objectives.length === 0) {
+    return NextResponse.json([]);
+  }
+
+  const objectiveIds = objectives.map((objective) => objective.id);
+  const placeholders = objectiveIds.map(() => "?").join(", ");
+  const keyResults = db
+    .prepare(
+      `SELECT ${keyResultColumns}
+       FROM key_results
+       WHERE objective_id IN (${placeholders})
+       ORDER BY id ASC`
+    )
+    .all(...objectiveIds) as KeyResultRecord[];
+
+  const keyResultsByObjective = new Map<number, KeyResultRecord[]>();
+  for (const keyResult of keyResults) {
+    const objectiveKeyResults = keyResultsByObjective.get(keyResult.objective_id) ?? [];
+    objectiveKeyResults.push(keyResult);
+    keyResultsByObjective.set(keyResult.objective_id, objectiveKeyResults);
+  }
+
+  const enrichedObjectives = objectives.map((objective) =>
+    buildObjectiveWithProgress(objective, keyResultsByObjective.get(objective.id) ?? [])
+  );
+
+  return NextResponse.json(enrichedObjectives);
 }
 
 export async function POST(request: Request) {
@@ -71,7 +95,7 @@ export async function POST(request: Request) {
 
   const created = db
     .prepare(`SELECT ${objectiveColumns} FROM objectives WHERE id = ?`)
-    .get(result.lastInsertRowid) as Objective | undefined;
+    .get(result.lastInsertRowid) as ObjectiveRecord | undefined;
 
   return NextResponse.json(created, { status: 201 });
 }
