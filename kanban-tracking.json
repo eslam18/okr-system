@@ -1,0 +1,6 @@
+{
+  "project_id": 6,
+  "board_id": 6,
+  "columns": {"backlog": 21, "in_progress": 22, "review": 23, "done": 24},
+  "cards": {"1": 7, "2": 8, "3": 9}
+}

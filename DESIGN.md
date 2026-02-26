@@ -113,7 +113,7 @@ None.
 
 ### Step 1: Scaffold + DB + Objectives API
 **Deliverables:**
-1. Next.js 14 project scaffold with Tailwind + TypeScript
+1. Next.js 14 project scaffold with Tailwind + TypeScript (include `@types/better-sqlite3` and `@types/node` as devDependencies)
 2. SQLite setup via better-sqlite3: `src/lib/db.ts` + `src/lib/schema.sql` and migration/init on startup
 3. Implement objectives API:
    - `GET /api/objectives`
