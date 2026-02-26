@@ -1,0 +1,32 @@
+You are building Step 1 of 3 for OKR System.
+Read DESIGN.md for the full architecture.
+
+This is the first step. Start by setting up the project foundation.
+First, verify .gitignore exists with appropriate entries. Create it if missing.
+
+## Your task: Scaffold + DB + Objectives API
+
+**Deliverables:**
+1. Next.js 14 project scaffold with Tailwind + TypeScript
+2. SQLite setup via better-sqlite3: `src/lib/db.ts` + `src/lib/schema.sql` and migration/init on startup
+3. Implement objectives API:
+   - `GET /api/objectives`
+   - `POST /api/objectives`
+4. Basic homepage that lists objectives (empty state OK)
+5. Vitest setup + at least 1 test ensuring DB init works
+
+**Acceptance criteria:**
+- `npm test` passes
+- `npm run build` passes
+- `GET /api/objectives` returns `[]` initially
+
+## Rules (mandatory)
+
+When done:
+1. Run the test suite — ALL tests must pass (existing + new)
+2. Run `npm run build` (or equivalent) — must succeed with zero errors
+3. Do NOT run long-lived processes like `npm run dev` or `npm start` — they block forever and will kill your session
+4. Do NOT start dev servers for verification — use `npm run build` to verify compilation
+5. If you need to check that a server works, use `npm run build` only
+
+CRITICAL: Running `npm run dev` or `npm start` WILL hang your session indefinitely. Never do it.

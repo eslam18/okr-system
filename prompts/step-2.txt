@@ -1,0 +1,31 @@
+You are building Step 2 of 3 for OKR System.
+Read DESIGN.md for the full architecture.
+
+Previous steps completed: Scaffold + DB + Objectives API
+Build on the existing code. Do not break what already works.
+
+## Your task: Key Results API + progress calculation
+
+**Deliverables:**
+1. Implement key results API:
+   - `POST /api/objectives/:id/key-results`
+   - `PATCH /api/key-results/:id`
+   - `GET /api/objectives/:id`
+2. Implement progress calc utilities in `src/lib/okr.ts`
+3. Update `GET /api/objectives` to return nested key results + computed progress
+4. Add tests covering progress calculation + API happy path
+
+**Acceptance criteria:**
+- Create objective → add KR → update KR current value → progress updates correctly
+- All tests pass, build passes
+
+## Rules (mandatory)
+
+When done:
+1. Run the test suite — ALL tests must pass (existing + new)
+2. Run `npm run build` (or equivalent) — must succeed with zero errors
+3. Do NOT run long-lived processes like `npm run dev` or `npm start` — they block forever and will kill your session
+4. Do NOT start dev servers for verification — use `npm run build` to verify compilation
+5. If you need to check that a server works, use `npm run build` only
+
+CRITICAL: Running `npm run dev` or `npm start` WILL hang your session indefinitely. Never do it.

@@ -1,0 +1,29 @@
+You are building Step 3 of 3 for OKR System.
+Read DESIGN.md for the full architecture.
+
+Previous steps completed: Scaffold + DB + Objectives API, Key Results API + progress calculation
+Build on the existing code. Do not break what already works.
+
+## Your task: UI for create/update + polish
+
+**Deliverables:**
+1. UI to create objectives and add KRs from homepage
+2. UI to update KR progress inline (current_value)
+3. Progress bars for KRs and Objectives
+4. Nice empty states, responsive layout
+5. README with run instructions
+
+**Acceptance criteria:**
+- Full flow works via UI: create objective, add KRs, update progress
+- Tests pass, build passes
+
+## Rules (mandatory)
+
+When done:
+1. Run the test suite — ALL tests must pass (existing + new)
+2. Run `npm run build` (or equivalent) — must succeed with zero errors
+3. Do NOT run long-lived processes like `npm run dev` or `npm start` — they block forever and will kill your session
+4. Do NOT start dev servers for verification — use `npm run build` to verify compilation
+5. If you need to check that a server works, use `npm run build` only
+
+CRITICAL: Running `npm run dev` or `npm start` WILL hang your session indefinitely. Never do it.
