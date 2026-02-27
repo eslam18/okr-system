@@ -4,7 +4,7 @@
   "totalSteps": 3,
   "currentStep": 3,
   "phase": "delivery",
-  "status": "in_progress",
+  "status": "delivered",
   "steps": [
     {
       "number": 1,
@@ -41,7 +41,7 @@
     }
   ],
   "createdAt": "2026-02-26T20:47:06Z",
-  "updatedAt": "2026-02-26T23:29:36Z",
+  "updatedAt": "2026-02-27T15:38:06Z",
   "lastError": "idle timeout: no output for 300s",
   "escalated": false
 }
